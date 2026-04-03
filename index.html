@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tú Eres Suficiente 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Paleta: coral suave · lila · melocotón · menta · dorado cálido */
+  --co7:#8B2252;--co6:#C0386E;--co5:#E05A8A;--co4:#F08AAA;--co2:#F9C8D8;--co1:#FEF0F5;
+  --li7:#4A1E6B;--li6:#7B3FA8;--li5:#A066CC;--li4:#C49AE8;--li2:#E8D4F8;--li1:#F8F0FF;
+  --pe7:#7A3810;--pe6:#B8601A;--pe5:#E8883A;--pe4:#F4B070;--pe2:#FDD9A8;--pe1:#FFF5E8;
+  --mn7:#1A5040;--mn6:#2E8060;--mn5:#4CAA80;--mn4:#88CCB0;--mn2:#C4EAD8;--mn1:#EEF9F4;
+  --sk7:#1A3A5C;--sk6:#2E6A9E;--sk5:#4A94CC;--sk4:#88C4E8;--sk2:#C8E8F8;--sk1:#EEF8FE;
+  --ye7:#5C4000;--ye6:#9E7000;--ye5:#CCA000;--ye4:#E8C840;--ye2:#F8E88A;--ye1:#FFFCE8;
+  --bg:#FDF6F0;
+  --surf:#FFFFFF;--surf2:#FBF4EE;--surf3:#F5EBE4;
+  --tx:#2D1A26;--txm:#7A5068;
+  --bdr:rgba(192,56,110,.12);--bdrS:rgba(192,56,110,.24);
+  --ok1:#EEF9F4;--ok2:#4CAA80;--ok7:#1A5040;
+  --no1:#FEF0F5;--no2:#F08AAA;--no7:#8B2252;
+  --radL:20px;
+}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);min-height:100vh;color:var(--tx);
+  display:flex;flex-direction:column;align-items:center;
+  padding:20px 12px 50px;
+  background-image:
+    radial-gradient(ellipse 70% 40% at 30% 10%,rgba(240,138,170,.10) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 35% at 80% 90%,rgba(160,102,204,.08) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 30% at 90% 5%,rgba(232,136,58,.07) 0%,transparent 50%)
+}
+
+/* ── HEADER ── */
+.hdr{width:100%;max-width:740px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 4px 18px;gap:12px}
+.hdr-left{}
+.hdr-title{font-family:'Fredoka One',cursive;font-size:26px;
+  background:linear-gradient(135deg,var(--co5),var(--li5),var(--pe5));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;line-height:1.1}
+.hdr-sub{font-size:11px;font-weight:700;letter-spacing:.06em;
+  color:var(--txm);margin-top:3px;font-family:'Quicksand',sans-serif}
+.score-pill{display:flex;align-items:center;gap:7px;background:var(--surf);
+  border:1.5px solid var(--co2);border-radius:99px;padding:6px 14px;
+  font-size:13px;font-weight:700;color:var(--co6);flex-shrink:0;
+  box-shadow:0 2px 10px rgba(192,56,110,.08)}
+
+/* ── CARD ── */
+.card{width:100%;max-width:740px;background:var(--surf);border-radius:var(--radL);
+  border:1.5px solid var(--co2);
+  box-shadow:0 6px 36px rgba(192,56,110,.09),0 2px 8px rgba(192,56,110,.05);
+  overflow:hidden}
+
+/* ── PROGRESS ── */
+.prog-area{padding:16px 24px 0;display:flex;align-items:center;gap:10px}
+.ch-tag{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--co6);white-space:nowrap;background:var(--co1);
+  padding:3px 11px;border-radius:99px;border:1.5px solid var(--co2);
+  font-family:'Quicksand',sans-serif}
+.bar-wrap{flex:1;height:7px;background:var(--surf2);border-radius:99px;
+  overflow:hidden;border:1px solid var(--bdr)}
+.bar-fill{height:100%;
+  background:linear-gradient(90deg,var(--co5),var(--li5),var(--pe5));
+  border-radius:99px;transition:width .6s cubic-bezier(.22,.68,0,.99)}
+
+/* ── BODY ── */
+.sbody{padding:14px 24px 6px}
+.illus{text-align:center;font-size:56px;padding:4px 0 8px;
+  line-height:1;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* decorative dots strip */
+.dots-strip{text-align:center;padding:2px 0 8px;font-size:14px;letter-spacing:6px;
+  color:var(--co2);opacity:.8}
+
+/* ── CHAT ── */
+.crow{display:flex;align-items:flex-start;gap:12px;margin-bottom:11px}
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:23px;flex-shrink:0;border:2.5px solid;}
+.av-n{background:var(--pe1);border-color:var(--pe4)}      /* narrador */
+.av-v{background:var(--co1);border-color:var(--co4)}      /* Valentina */
+.av-s{background:var(--li1);border-color:var(--li4)}      /* Simón */
+.av-m{background:var(--mn1);border-color:var(--mn4)}      /* Mamá / Profe */
+.av-a{background:var(--sk1);border-color:var(--sk4)}      /* Andrés / adulto */
+.av-t{background:var(--ye1);border-color:var(--ye4)}      /* Tía Rosa */
+
+.bub{background:var(--surf2);border:1.5px solid var(--bdr);
+  border-radius:14px;border-top-left-radius:4px;padding:10px 14px;flex:1}
+.bub-name{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  margin-bottom:4px;color:var(--txm);font-family:'Quicksand',sans-serif}
+.bub p{font-size:14px;line-height:1.68;color:var(--tx)}
+
+/* ── INFO BLOCKS ── */
+.ib{border-radius:13px;padding:12px 16px;margin:9px 0;border:1.5px solid}
+.ib-co{background:var(--co1);border-color:var(--co2)}
+.ib-li{background:var(--li1);border-color:var(--li2)}
+.ib-pe{background:var(--pe1);border-color:var(--pe2)}
+.ib-mn{background:var(--mn1);border-color:var(--mn2)}
+.ib-sk{background:var(--sk1);border-color:var(--sk2)}
+.ib-ye{background:var(--ye1);border-color:var(--ye2)}
+.ib-title{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  margin-bottom:6px;font-family:'Quicksand',sans-serif}
+.ib-co .ib-title{color:var(--co6)}.ib-li .ib-title{color:var(--li6)}
+.ib-pe .ib-title{color:var(--pe6)}.ib-mn .ib-title{color:var(--mn6)}
+.ib-sk .ib-title{color:var(--sk6)}.ib-ye .ib-title{color:var(--ye6)}
+.ib p{font-size:13.5px;line-height:1.68;color:var(--tx)}
+
+/* quote block */
+.qblock{border-left:3px solid var(--co4);padding:8px 14px;margin:8px 0;
+  background:var(--co1);border-radius:0 10px 10px 0;
+  font-style:italic;font-size:14px;color:var(--co7);line-height:1.55}
+
+/* ── CHOICES ── */
+.carea{padding:10px 24px 22px;display:flex;flex-direction:column;gap:8px}
+.hint{font-size:12px;color:var(--txm);font-weight:700;text-align:center;
+  padding:2px 0 6px;font-family:'Quicksand',sans-serif}
+.qbadge{display:inline-flex;align-items:center;gap:5px;background:var(--li1);
+  color:var(--li6);font-size:11px;font-weight:800;padding:4px 12px;
+  border-radius:99px;border:1.5px solid var(--li2);margin-bottom:7px;
+  letter-spacing:.05em;font-family:'Quicksand',sans-serif}
+.qq{font-size:14px;color:var(--txm);font-weight:700;margin-bottom:9px;line-height:1.55}
+
+.abtn{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:13px;
+  border:1.5px solid var(--bdrS);background:var(--surf);
+  font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;color:var(--tx);
+  cursor:pointer;text-align:left;
+  transition:background .15s,border-color .15s,transform .15s,box-shadow .15s;width:100%}
+.abtn:hover:not(:disabled){background:var(--surf2);border-color:var(--co4);
+  transform:translateX(4px);box-shadow:0 2px 12px rgba(192,56,110,.10)}
+.abtn .lbl{display:inline-flex;align-items:center;justify-content:center;
+  min-width:28px;height:28px;border-radius:50%;background:var(--surf2);
+  border:1.5px solid var(--bdrS);font-size:12px;font-weight:800;flex-shrink:0;
+  color:var(--txm);transition:background .15s,color .15s;padding:0 2px;
+  font-family:'Quicksand',sans-serif}
+.abtn.correct{background:var(--ok1);border-color:var(--ok2);color:var(--ok7)}
+.abtn.correct .lbl{background:var(--mn5);border-color:var(--mn6);color:#fff}
+.abtn.wrong{background:var(--no1);border-color:var(--no2);color:var(--no7)}
+.abtn.wrong .lbl{background:var(--co4);border-color:var(--co5);color:var(--co7)}
+.abtn:disabled{pointer-events:none;opacity:.50}
+.abtn.go-btn{background:var(--mn1);border-color:var(--mn2);color:var(--mn7);display:none}
+.abtn.retry-btn{background:var(--pe1);border-color:var(--pe2);color:var(--pe7)}
+.abtn.replay-btn{background:var(--li1);border-color:var(--li2);color:var(--li7)}
+
+.fb{border-radius:11px;padding:10px 14px;font-size:13px;font-weight:600;
+  line-height:1.5;display:none;margin-top:2px}
+.fb.ok{display:block;background:var(--ok1);border:1.5px solid var(--ok2);color:var(--ok7)}
+.fb.bad{display:block;background:var(--no1);border:1.5px solid var(--no2);color:var(--no7)}
+
+.scene{display:none}
+.scene.active{display:block;animation:fadeUp .35s cubic-bezier(.22,.68,0,.99)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── FINAL ── */
+.sum-header{text-align:center;padding:10px 0 16px}
+.sum-big{font-size:38px;letter-spacing:5px}
+.sum-msg{font-family:'Fredoka One',cursive;font-size:21px;
+  background:linear-gradient(135deg,var(--co5),var(--li5));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-top:8px}
+.sum-sub{font-size:13px;color:var(--txm);margin-top:5px}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.sstat{background:var(--surf2);border:1.5px solid var(--bdr);border-radius:12px;
+  padding:10px 8px;text-align:center}
+.sstat .sv{font-size:24px;font-weight:800;color:var(--co6);font-family:'Fredoka One',cursive}
+.sstat .sl{font-size:11px;color:var(--txm);font-weight:700;margin-top:2px}
+.stitle{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--co5);margin:14px 0 6px;padding-left:2px;font-family:'Quicksand',sans-serif}
+.stable{width:100%;border-collapse:collapse;font-size:13px}
+.stable th{text-align:left;padding:6px 8px;font-size:10px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--txm);
+  border-bottom:1px solid var(--bdr)}
+.stable td{padding:7px 8px;border-bottom:1px solid var(--bdr);
+  vertical-align:top;line-height:1.4}
+.stable tr:last-child td{border-bottom:none}
+.tok{display:inline-block;background:var(--ok1);color:var(--ok7);border-radius:99px;
+  padding:2px 9px;font-size:11px;font-weight:800;border:1px solid var(--ok2)}
+.tno{display:inline-block;background:var(--no1);color:var(--no7);border-radius:99px;
+  padding:2px 9px;font-size:11px;font-weight:800;border:1px solid var(--no2)}
+
+/* ── MAPA CONCEPTUAL ── */
+.map-section{padding:0 24px 28px}
+.map-title{font-family:'Fredoka One',cursive;font-size:18px;
+  background:linear-gradient(135deg,var(--co5),var(--li5));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:14px;text-align:center;padding-top:8px}
+.map-scroll{overflow-x:auto;border-radius:16px;border:1.5px solid var(--co2);
+  background:var(--surf2)}
+.map-scroll svg{display:block;margin:0 auto}
+
+/* TOOLTIP */
+.tt{position:fixed;background:var(--surf);border:1.5px solid var(--co2);
+  border-radius:13px;padding:10px 14px;font-size:12.5px;line-height:1.6;
+  max-width:240px;pointer-events:none;opacity:0;transition:opacity .15s;
+  z-index:99;box-shadow:0 6px 22px rgba(192,56,110,.12);
+  font-family:'Nunito',sans-serif;color:var(--tx)}
+.tt.on{opacity:1}
+.tt b{color:var(--co6)}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:var(--co2);border-radius:99px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="hdr-title">🌸 Tú Eres Suficiente</div>
+    <div class="hdr-sub">Una historia sobre quererte a ti mismo/a</div>
+  </div>
+  <div class="score-pill">🌟 <span id="hstars">☆☆☆☆☆</span>&nbsp;<span id="hcount" style="color:var(--co6)">0/0</span></div>
+</div>
+
+<div class="card">
+
+<!-- ═══ S0 INTRO ═══ -->
+<div class="scene active" id="s0">
+  <div class="prog-area"><span class="ch-tag">Capítulo 1 — El Espejo</span><div class="bar-wrap"><div class="bar-fill" style="width:3%"></div></div></div>
+  <div class="sbody">
+    <div class="dots-strip">✦ ✦ ✦ ✦ ✦</div>
+    <div class="illus">🪞</div>
+    <div class="crow"><div class="av av-n">📖</div><div class="bub"><div class="bub-name">Narrador</div>
+      <p><strong>Valentina</strong> tiene 12 años y acaba de entrar a séptimo grado. Cada mañana, antes de salir al colegio, se para frente al espejo y lo que ve la llena de dudas: que si las orejas, que si la nariz, que si es demasiado callada, que si no es tan inteligente como los demás...</p></div></div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>¿Por qué Lucía siempre sabe qué decir en clase y yo me quedo en blanco? ¿Por qué Tomás es tan bueno en matemáticas y yo tengo que esforzarme el doble? A veces siento que todos tienen algo especial... menos yo. 😔</p></div></div>
+    <div class="ib ib-co"><div class="ib-title">💭 ¿Qué es la autoestima?</div>
+      <p>La <strong>autoestima</strong> es la opinión y el valor que tenemos sobre nosotros mismos. No es creerse el mejor del mundo, sino sentir que mereces amor, respeto y oportunidades. Una autoestima sana no significa perfección: significa que te aceptas con tus fortalezas <em>y</em> tus áreas por mejorar.</p></div>
+  </div>
+  <div class="carea">
+    <div class="hint">¿Qué hace Valentina después de verse en el espejo?</div>
+    <button class="abtn" onclick="go('s1a')"><span class="lbl">A</span> Decide hablar con alguien de cómo se siente</button>
+    <button class="abtn" onclick="go('s1b')"><span class="lbl">B</span> Se queda callada, convencida de que nadie puede entenderla</button>
+  </div>
+</div>
+
+<!-- ═══ S1B DESVÍO ═══ -->
+<div class="scene" id="s1b">
+  <div class="prog-area"><span class="ch-tag">Capítulo 1 — Desvío</span><div class="bar-wrap"><div class="bar-fill" style="width:7%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🌧️</div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>Decidí no decir nada. Total, ¿quién me iba a entender? Guardé todo adentro. Pero las semanas pasaron y ese peso que cargaba se fue haciendo más y más grande...</p></div></div>
+    <div class="ib ib-pe"><div class="ib-title">⚠️ El costo de guardarse todo</div>
+      <p>Las emociones que reprimimos no desaparecen: se acumulan. Los psicólogos llaman a esto <strong>"supresión emocional"</strong> y tiene costos reales: más estrés, dificultad para concentrarse, sensación de aislamiento. Hablar de cómo nos sentimos con alguien de confianza es uno de los actos más valientes y sanos que podemos hacer.</p></div>
+  </div>
+  <div class="carea"><button class="abtn retry-btn" onclick="go('s1a')"><span class="lbl">→</span> Valentina decide hablar con alguien</button></div>
+</div>
+
+<!-- ═══ S1A HABLAR ═══ -->
+<div class="scene" id="s1a">
+  <div class="prog-area"><span class="ch-tag">Capítulo 1 — Pedir Ayuda</span><div class="bar-wrap"><div class="bar-fill" style="width:13%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">💬</div>
+    <div class="crow"><div class="av av-n">📖</div><div class="bub"><div class="bub-name">Narrador</div>
+      <p>Valentina buscó a su tía Rosa, con quien siempre había podido hablar. Le contó todo: las comparaciones, el espejo de las mañanas, la sensación de no ser suficiente. La tía la escuchó sin interrumpir.</p></div></div>
+    <div class="crow"><div class="av av-t">👩</div><div class="bub"><div class="bub-name">Tía Rosa</div>
+      <p>Vale, lo que describes se llama <strong>comparación social</strong>. Todos lo hacemos, pero se vuelve dañino cuando solo nos comparamos en lo que los otros hacen mejor que nosotros. Nunca sabes lo que Lucía siente por dentro cuando tú hablas con tanta calidez con todos.</p></div></div>
+    <div class="ib ib-li"><div class="ib-title">🔄 La trampa de la comparación social</div>
+      <p>Cuando nos comparamos, solemos hacer algo injusto: tomamos nuestro <strong>peor aspecto</strong> y lo comparamos con el <strong>mejor aspecto visible</strong> de otra persona. Es como comparar tus ensayos borrador con el libro publicado de otra persona. El psicólogo Leon Festinger llamó a esto <em>teoría de la comparación social</em>: es natural, pero hay que aprender a gestionarla.</p></div>
+    <div class="qblock">"Compararte con otros es robarle el tiempo a tu propio crecimiento." — Desconocido</div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 1 DE 15</div>
+    <div class="qq">Según la historia, ¿por qué la tía Rosa dice que la comparación social puede ser dañina?</div>
+    <button class="abtn" id="q1a" onclick="ans('q1','wrong',this,'q1fb','q1nx')"><span class="lbl">A</span> Porque compararse con otros es siempre mentira y no tiene base real</button>
+    <button class="abtn" id="q1b" onclick="ans('q1','correct',this,'q1fb','q1nx')"><span class="lbl">B</span> Porque comparamos nuestro peor aspecto con el mejor aspecto visible de otros</button>
+    <button class="abtn" id="q1c" onclick="ans('q1','wrong',this,'q1fb','q1nx')"><span class="lbl">C</span> Porque los demás siempre mienten sobre sus habilidades para parecer mejores</button>
+    <div class="fb" id="q1fb"></div>
+    <button class="abtn go-btn" id="q1nx" onclick="go('s1q2')"><span class="lbl">→</span> Siguiente pregunta</button>
+  </div>
+</div>
+
+<!-- ═══ S1Q2 ═══ -->
+<div class="scene" id="s1q2">
+  <div class="prog-area"><span class="ch-tag">Capítulo 1 — Pedir Ayuda</span><div class="bar-wrap"><div class="bar-fill" style="width:19%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🫂</div>
+    <div class="crow"><div class="av av-t">👩</div><div class="bub"><div class="bub-name">Tía Rosa</div>
+      <p>Vale, pedir ayuda no es debilidad. Es exactamente lo contrario: requiere valentía reconocer que estamos pasando un momento difícil y buscar apoyo. Los seres humanos somos animales sociales: necesitamos a otros para sanar.</p></div></div>
+    <div class="ib ib-mn"><div class="ib-title">💪 Pedir ayuda es un acto de valentía</div>
+      <p>La idea de que pedir ayuda es debilidad es un <strong>mito cultural</strong> muy dañino. En realidad, reconocer cuando necesitamos apoyo requiere una gran dosis de autoconciencia y coraje. Los estudios en psicología muestran que las personas que piden ayuda aprenden más rápido, se recuperan antes de las crisis y tienen relaciones más fuertes.</p></div>
+    <div class="ib ib-co"><div class="ib-title">🧠 La diferencia entre soledad y estar solo</div>
+      <p><strong>Estar solo</strong> es una circunstancia física: no hay nadie a tu alrededor. <strong>La soledad</strong> es una sensación emocional: sentir que nadie te entiende aunque estés rodeado de gente. Valentina estaba experimentando soledad emocional, que se alivia conectando auténticamente con otros.</p></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 2 DE 15</div>
+    <div class="qq">¿Qué dice la historia sobre pedir ayuda cuando nos sentimos mal?</div>
+    <button class="abtn" id="q2a" onclick="ans('q2','wrong',this,'q2fb','q2nx')"><span class="lbl">A</span> Que es mejor guardarlo para no molestar a los demás con nuestros problemas</button>
+    <button class="abtn" id="q2b" onclick="ans('q2','correct',this,'q2fb','q2nx')"><span class="lbl">B</span> Que pedir ayuda es un acto de valentía y no de debilidad</button>
+    <button class="abtn" id="q2c" onclick="ans('q2','wrong',this,'q2fb','q2nx')"><span class="lbl">C</span> Que solo los adultos pueden ayudarnos con problemas emocionales serios</button>
+    <div class="fb" id="q2fb"></div>
+    <button class="abtn go-btn" id="q2nx" onclick="go('s2')"><span class="lbl">→</span> Continuar la historia</button>
+  </div>
+</div>
+
+<!-- ═══ S2 VOZ INTERIOR ═══ -->
+<div class="scene" id="s2">
+  <div class="prog-area"><span class="ch-tag">Capítulo 2 — La Voz Interior</span><div class="bar-wrap"><div class="bar-fill" style="width:25%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🧠</div>
+    <div class="crow"><div class="av av-n">📖</div><div class="bub"><div class="bub-name">Narrador</div>
+      <p>En el colegio, Valentina conoció a <strong>Simón</strong>, un chico de su clase que parecía siempre feliz y seguro de sí mismo. Un día lo encontró solo en la biblioteca, con cara de pocos amigos. Cuando le preguntó qué le pasaba, Simón soltó algo inesperado.</p></div></div>
+    <div class="crow"><div class="av av-s">👦</div><div class="bub"><div class="bub-name">Simón</div>
+      <p>La gente cree que soy muy seguro, pero yo también tengo una voz en mi cabeza que me dice cosas feas. Que soy un fraude, que tarde o temprano todos se van a dar cuenta de que no soy tan bueno como piensan. ¿Tú también tienes eso?</p></div></div>
+    <div class="ib ib-li"><div class="ib-title">🗣️ El crítico interior y el síndrome del impostor</div>
+      <p>Casi todos tenemos un <strong>crítico interior</strong>: esa voz que nos dice que no somos suficientes, que vamos a fallar, que somos un fraude. Cuando esa voz aparece incluso en personas exitosas, los psicólogos lo llaman <strong>síndrome del impostor</strong>: la sensación de no merecer los logros propios. Lo experimentan hasta el 70% de las personas en algún momento de su vida.</p></div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>¡Simón! ¡Yo también tengo esa voz! Pensé que era solo yo. Entonces... ¿todos tenemos un crítico interior? ¿Y se puede hacer algo al respecto?</p></div></div>
+    <div class="ib ib-pe"><div class="ib-title">🔧 Cómo responder al crítico interior</div>
+      <p>La clave no es silenciar esa voz (eso es casi imposible), sino <strong>cambiar la relación con ella</strong>. Los psicólogos proponen: <strong>1)</strong> Nombrarla (ej: "Ahí está el Crítico"). <strong>2)</strong> Preguntarse: ¿Le diría esto a un amigo? <strong>3)</strong> Buscar evidencia real que contradiga lo que dice. <strong>4)</strong> Practicar el autodiálogo compasivo.</p></div>
+  </div>
+  <div class="carea">
+    <div class="hint">Valentina y Simón descubren que ambos tienen crítico interior. ¿Qué deciden hacer?</div>
+    <button class="abtn" onclick="go('s2a')"><span class="lbl">A</span> Aprender juntos a dialogar con su crítico interior</button>
+    <button class="abtn" onclick="go('s2b')"><span class="lbl">B</span> Ignorar completamente esa voz y fingir que no existe</button>
+  </div>
+</div>
+
+<!-- ═══ S2B DESVÍO ═══ -->
+<div class="scene" id="s2b">
+  <div class="prog-area"><span class="ch-tag">Capítulo 2 — Desvío</span><div class="bar-wrap"><div class="bar-fill" style="width:23%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🙉</div>
+    <div class="crow"><div class="av av-s">👦</div><div class="bub"><div class="bub-name">Simón</div>
+      <p>Intenté ignorar esa voz por semanas. Pero cuanto más la ignoraba, más fuerte se hacía. Es como intentar no pensar en un elefante rosa: en cuanto alguien te lo dice, solo puedes pensar en eso.</p></div></div>
+    <div class="ib ib-co"><div class="ib-title">⚠️ Por qué suprimir pensamientos negativos no funciona</div>
+      <p>El psicólogo Daniel Wegner demostró con su experimento del "oso blanco" que cuando intentamos activamente no pensar en algo, lo pensamos más. Esto se llama el <strong>efecto rebote</strong>. La clave no es suprimir, sino transformar la relación con esos pensamientos.</p></div>
+  </div>
+  <div class="carea"><button class="abtn retry-btn" onclick="go('s2a')"><span class="lbl">→</span> Decidir aprender a dialogar con el crítico interior</button></div>
+</div>
+
+<!-- ═══ S2A Q3 ═══ -->
+<div class="scene" id="s2a">
+  <div class="prog-area"><span class="ch-tag">Capítulo 2 — La Voz Interior</span><div class="bar-wrap"><div class="bar-fill" style="width:31%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">✍️</div>
+    <div class="crow"><div class="av av-m">👩‍🏫</div><div class="bub"><div class="bub-name">Profe Marta — Orientadora Escolar</div>
+      <p>Valentina y Simón fueron a hablar conmigo. Les propuse un ejercicio: escribir tres cosas que un amigo diría de ellos. No ellos sobre sí mismos, sino lo que otro diría. La diferencia fue sorprendente.</p></div></div>
+    <div class="ib ib-mn"><div class="ib-title">💚 Autocompasión: hablarte como a un amigo</div>
+      <p>La <strong>autocompasión</strong> (desarrollada por la psicóloga Kristin Neff) tiene tres componentes: <strong>1) Amabilidad hacia uno mismo</strong> (tratarte como tratarías a un amigo). <strong>2) Humanidad compartida</strong> (reconocer que el sufrimiento es universal, no personal). <strong>3) Mindfulness</strong> (observar los pensamientos sin dejarse arrastrar). No es egoísmo: es la base del bienestar emocional.</p></div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>Escribí que mi amiga diría que soy leal, creativa y que siempre busco lo mejor de los demás. Cuando lo leí en voz alta casi no podía creer que hablaba de mí. ¿Por qué me cuesta tanto reconocer esas cosas sobre mí misma?</p></div></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 3 DE 15</div>
+    <div class="qq">¿Qué es el "síndrome del impostor" según la historia?</div>
+    <button class="abtn" id="q3a" onclick="ans('q3','correct',this,'q3fb','q3nx')"><span class="lbl">A</span> La sensación de no merecer los propios logros, como si fueras un fraude</button>
+    <button class="abtn" id="q3b" onclick="ans('q3','wrong',this,'q3fb','q3nx')"><span class="lbl">B</span> Cuando alguien miente sobre sus habilidades para engañar a otros</button>
+    <button class="abtn" id="q3c" onclick="ans('q3','wrong',this,'q3fb','q3nx')"><span class="lbl">C</span> Un trastorno que solo afecta a personas muy inseguras o tímidas</button>
+    <div class="fb" id="q3fb"></div>
+    <button class="abtn go-btn" id="q3nx" onclick="go('s2q4')"><span class="lbl">→</span> Siguiente pregunta</button>
+  </div>
+</div>
+
+<!-- ═══ S2Q4 ═══ -->
+<div class="scene" id="s2q4">
+  <div class="prog-area"><span class="ch-tag">Capítulo 2 — La Voz Interior</span><div class="bar-wrap"><div class="bar-fill" style="width:36%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🌱</div>
+    <div class="crow"><div class="av av-m">👩‍🏫</div><div class="bub"><div class="bub-name">Profe Marta</div>
+      <p>Valentina, lo que describes es muy común. Tenemos sesgos cognitivos que nos hacen más fácil recordar errores que aciertos. Pero hay una herramienta poderosa para contrarrestarlos: el <strong>diario de gratitud y logros</strong>. No se trata de mentirse, sino de entrenar la atención hacia lo que sí funciona.</p></div></div>
+    <div class="ib ib-ye"><div class="ib-title">📓 El diario de logros y gratitud</div>
+      <p>Escribir <strong>3 cosas positivas del día</strong> antes de dormir —por pequeñas que sean— entrena al cerebro a notar lo bueno. Las investigaciones de Martin Seligman (fundador de la Psicología Positiva) muestran que esta práctica reduce síntomas de depresión y ansiedad en 4-6 semanas de forma significativa. No es positivismo falso: es reentrenar la atención.</p></div>
+    <div class="ib ib-li"><div class="ib-title">🧩 Sesgos cognitivos que dañan la autoestima</div>
+      <p><strong>Catastrofización:</strong> "Si me equivoco una vez, todo estará arruinado".<br>
+         <strong>Lectura de mente:</strong> "Seguro todos piensan que soy tonto/a".<br>
+         <strong>Generalización:</strong> "Siempre lo hago mal" (por un error).<br>
+         <strong>Filtro negativo:</strong> ignorar todo lo positivo y fijarse solo en lo malo.<br>
+         Reconocer estos patrones es el primer paso para cambiarlos.</p></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 4 DE 15</div>
+    <div class="qq">¿Cuáles son los tres componentes de la autocompasión según la Profe Marta?</div>
+    <button class="abtn" id="q4a" onclick="ans('q4','wrong',this,'q4fb','q4nx')"><span class="lbl">A</span> Confianza, inteligencia emocional y habilidades sociales</button>
+    <button class="abtn" id="q4b" onclick="ans('q4','correct',this,'q4fb','q4nx')"><span class="lbl">B</span> Amabilidad hacia uno mismo, humanidad compartida y mindfulness</button>
+    <button class="abtn" id="q4c" onclick="ans('q4','wrong',this,'q4fb','q4nx')"><span class="lbl">C</span> Gratitud, optimismo y pensamiento positivo constante</button>
+    <div class="fb" id="q4fb"></div>
+    <button class="abtn go-btn" id="q4nx" onclick="go('s3')"><span class="lbl">→</span> Continuar la historia</button>
+  </div>
+</div>
+
+<!-- ═══ S3 REDES SOCIALES ═══ -->
+<div class="scene" id="s3">
+  <div class="prog-area"><span class="ch-tag">Capítulo 3 — La Pantalla del Juicio</span><div class="bar-wrap"><div class="bar-fill" style="width:42%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">📱</div>
+    <div class="crow"><div class="av av-n">📖</div><div class="bub"><div class="bub-name">Narrador</div>
+      <p>Una tarde, Valentina revisó Instagram y vio las fotos del cumpleaños de Lucía al que no la habían invitado. Cien "me gusta", todos sonriendo, todos perfectos. Esa noche no pudo dormir. Le escribió a Simón.</p></div></div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina — mensaje a Simón</div>
+      <p>Simón, vi las fotos del cumple de Lucía. Todos estaban y yo no. Nadie me invitó. Siento que hay algo malo en mí que hace que la gente no quiera estar conmigo. 😞</p></div></div>
+    <div class="crow"><div class="av av-s">👦</div><div class="bub"><div class="bub-name">Simón</div>
+      <p>Vale, recuerda lo que dijo la Profe Marta: las redes sociales son una <strong>vitrina</strong>, no una ventana. Solo muestran lo mejor de cada momento, editado y filtrado. Lo que ves no es la vida real de nadie.</p></div></div>
+    <div class="ib ib-co"><div class="ib-title">📲 Redes sociales y autoestima</div>
+      <p>Las investigaciones de la Universidad de Pensilvania muestran que reducir el uso de redes sociales a 30 min/día disminuye significativamente síntomas de soledad y depresión. Las redes amplifican la <strong>comparación social</strong> porque solo muestran momentos seleccionados. Lo que no ves: las dudas, los conflictos, los días malos de esas mismas personas.</p></div>
+    <div class="ib ib-pe"><div class="ib-title">🔍 FOMO: el miedo a quedarse afuera</div>
+      <p>El <strong>FOMO</strong> (Fear Of Missing Out) es la ansiedad de sentir que nos estamos perdiendo experiencias importantes que otros viven. Es uno de los efectos más documentados del uso excesivo de redes sociales en adolescentes. El antídoto es el <strong>JOMO</strong> (Joy Of Missing Out): encontrar satisfacción en el presente y las propias elecciones.</p></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 5 DE 15</div>
+    <div class="qq">¿Qué significa que las redes sociales son una "vitrina y no una ventana"?</div>
+    <button class="abtn" id="q5a" onclick="ans('q5','wrong',this,'q5fb','q5nx')"><span class="lbl">A</span> Que las redes sociales son peligrosas y no se deben usar nunca</button>
+    <button class="abtn" id="q5b" onclick="ans('q5','correct',this,'q5fb','q5nx')"><span class="lbl">B</span> Que solo muestran momentos seleccionados y editados, no la vida real completa</button>
+    <button class="abtn" id="q5c" onclick="ans('q5','wrong',this,'q5fb','q5nx')"><span class="lbl">C</span> Que ver redes sociales siempre nos hace sentir bien con nosotros mismos</button>
+    <div class="fb" id="q5fb"></div>
+    <button class="abtn go-btn" id="q5nx" onclick="go('s3q6')"><span class="lbl">→</span> Siguiente pregunta</button>
+  </div>
+</div>
+
+<!-- ═══ S3Q6 ═══ -->
+<div class="scene" id="s3q6">
+  <div class="prog-area"><span class="ch-tag">Capítulo 3 — La Pantalla del Juicio</span><div class="bar-wrap"><div class="bar-fill" style="width:47%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">💫</div>
+    <div class="crow"><div class="av av-m">👩‍🏫</div><div class="bub"><div class="bub-name">Profe Marta</div>
+      <p>Valentina, hablemos de algo importante. La exclusión duele, y ese dolor es válido. No te lo estoy quitando. Pero hay una diferencia entre <strong>"no me invitaron a ese cumpleaños"</strong> y <strong>"hay algo malo en mí"</strong>. La primera es un hecho; la segunda es una historia que te contaste.</p></div></div>
+    <div class="ib ib-li"><div class="ib-title">📖 Hechos vs historias que nos contamos</div>
+      <p>Los seres humanos somos máquinas de construir narrativas. Ante un hecho neutro, automáticamente creamos una historia que lo explica. El problema es que esa historia suele reflejar nuestras creencias más profundas sobre nosotros mismos. Aprender a separar <strong>lo que pasó</strong> de <strong>lo que significa para ti</strong> es una habilidad fundamental de la inteligencia emocional.</p></div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>Entonces... ¿el hecho es "no me invitaron" y la historia que inventé es "soy la persona más rechazable del mundo"? Dicho así suena un poco exagerado... 😅</p></div></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 6 DE 15</div>
+    <div class="qq">¿Qué es el FOMO y cómo se relaciona con las redes sociales?</div>
+    <button class="abtn" id="q6a" onclick="ans('q6','wrong',this,'q6fb','q6nx')"><span class="lbl">A</span> Es el placer de desconectarse de las redes para estar más presente</button>
+    <button class="abtn" id="q6b" onclick="ans('q6','correct',this,'q6fb','q6nx')"><span class="lbl">B</span> Es la ansiedad de sentir que nos perdemos experiencias que otros viven, amplificada por las redes</button>
+    <button class="abtn" id="q6c" onclick="ans('q6','wrong',this,'q6fb','q6nx')"><span class="lbl">C</span> Es una aplicación para medir cuánto tiempo pasamos en redes sociales</button>
+    <div class="fb" id="q6fb"></div>
+    <button class="abtn go-btn" id="q6nx" onclick="go('s4')"><span class="lbl">→</span> Continuar la historia</button>
+  </div>
+</div>
+
+<!-- ═══ S4 FORTALEZAS ═══ -->
+<div class="scene" id="s4">
+  <div class="prog-area"><span class="ch-tag">Capítulo 4 — Lo Que Soy</span><div class="bar-wrap"><div class="bar-fill" style="width:53%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🌟</div>
+    <div class="crow"><div class="av av-n">📖</div><div class="bub"><div class="bub-name">Narrador</div>
+      <p>La Profe Marta propuso una actividad en clase: cada estudiante debía escribir sus <strong>tres fortalezas principales</strong> y compartirlas con el grupo. Valentina se quedó con el lápiz en el aire por varios minutos.</p></div></div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina (pensando)</div>
+      <p>¿Fortalezas? Lucía es más inteligente. Tomás es más gracioso. Paula es más bonita. Yo soy... ¿yo soy buena en algo? 🤔</p></div></div>
+    <div class="ib ib-pe"><div class="ib-title">✨ Fortalezas vs habilidades: no es lo mismo</div>
+      <p>Una <strong>habilidad</strong> es algo que aprendes a hacer bien (tocar guitarra, resolver ecuaciones). Una <strong>fortaleza</strong> es un rasgo de carácter que surge naturalmente y te da energía cuando lo usas. El psicólogo Martin Seligman identificó <strong>24 fortalezas universales</strong>: creatividad, humor, bondad, perseverancia, liderazgo, gratitud, amor por aprender, entre otras. Todos las tenemos en distinta medida.</p></div>
+    <div class="crow"><div class="av av-s">👦</div><div class="bub"><div class="bub-name">Simón</div>
+      <p>Vale, te voy a decir yo las tuyas: eres la persona más <strong>empática</strong> de la clase, siempre que alguien está triste lo notas primero que nadie. Y eres increíblemente <strong>creativa</strong>: tus dibujos son únicos. Y tienes una <strong>honestidad</strong> que a veces asusta pero que todos admiran.</p></div></div>
+    <div class="ib ib-mn"><div class="ib-title">🌱 Autoestima real vs autoestima contingente</div>
+      <p>La <strong>autoestima contingente</strong> depende de factores externos: notas, apariencia, aprobación de otros. Es frágil porque puede derrumbarse con cualquier fracaso. La <strong>autoestima real o incondicional</strong> no depende de logros ni de la opinión ajena: se basa en el reconocimiento del propio valor como persona. Esta segunda es la que se puede cultivar y es duradera.</p></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 7 DE 15</div>
+    <div class="qq">¿Cuál es la diferencia entre autoestima contingente y autoestima real?</div>
+    <button class="abtn" id="q7a" onclick="ans('q7','wrong',this,'q7fb','q7nx')"><span class="lbl">A</span> La contingente es más fuerte porque se basa en logros reales y comprobables</button>
+    <button class="abtn" id="q7b" onclick="ans('q7','correct',this,'q7fb','q7nx')"><span class="lbl">B</span> La contingente depende de factores externos y es frágil; la real se basa en el valor propio y es duradera</button>
+    <button class="abtn" id="q7c" onclick="ans('q7','wrong',this,'q7fb','q7nx')"><span class="lbl">C</span> La autoestima real solo la pueden tener personas que han superado traumas</button>
+    <div class="fb" id="q7fb"></div>
+    <button class="abtn go-btn" id="q7nx" onclick="go('s4q8')"><span class="lbl">→</span> Siguiente pregunta</button>
+  </div>
+</div>
+
+<!-- ═══ S4Q8 ═══ -->
+<div class="scene" id="s4q8">
+  <div class="prog-area"><span class="ch-tag">Capítulo 4 — Lo Que Soy</span><div class="bar-wrap"><div class="bar-fill" style="width:58%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🎨</div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>La Profe Marta nos explicó algo que me cambió la forma de ver todo: que nuestras fortalezas y nuestras inseguridades a veces son la <strong>misma cosa</strong>. Mi sensibilidad, que siempre vi como una debilidad porque me hacía llorar fácil, es exactamente lo que me hace tan empática y creativa.</p></div></div>
+    <div class="ib ib-co"><div class="ib-title">🔄 El otro lado de lo que crees que es una debilidad</div>
+      <p>Lo que solemos ver como defectos a menudo son fortalezas en exceso o sin contexto. La persona "muy sensible" tiene una capacidad de empatía extraordinaria. La persona "demasiado perfeccionista" tiene estándares de calidad muy altos. La persona "muy callada" suele escuchar y observar profundamente. El reto no es eliminar el rasgo, sino aprender a <strong>canalizarlo</strong>.</p></div>
+    <div class="ib ib-ye"><div class="ib-title">🌻 Mentalidad de crecimiento (Growth Mindset)</div>
+      <p>La psicóloga Carol Dweck identificó dos tipos de mentalidad: <strong>Fija</strong> ("soy así y no puedo cambiar") y <strong>de Crecimiento</strong> ("puedo aprender y mejorar con esfuerzo"). Las personas con mentalidad de crecimiento ven los errores como datos para aprender, no como prueba de su falta de valía. Esta mentalidad es una de las más poderosas para la autoestima a largo plazo.</p></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 8 DE 15</div>
+    <div class="qq">¿Qué descubre Valentina sobre su sensibilidad, que siempre vio como debilidad?</div>
+    <button class="abtn" id="q8a" onclick="ans('q8','wrong',this,'q8fb','q8nx')"><span class="lbl">A</span> Que debería suprimirla para no parecer débil frente a los demás</button>
+    <button class="abtn" id="q8b" onclick="ans('q8','correct',this,'q8fb','q8nx')"><span class="lbl">B</span> Que es la misma cualidad que la hace tan empática y creativa</button>
+    <button class="abtn" id="q8c" onclick="ans('q8','wrong',this,'q8fb','q8nx')"><span class="lbl">C</span> Que solo es útil para el arte pero no para la vida real</button>
+    <div class="fb" id="q8fb"></div>
+    <button class="abtn go-btn" id="q8nx" onclick="go('s5')"><span class="lbl">→</span> Continuar la historia</button>
+  </div>
+</div>
+
+<!-- ═══ S5 LÍMITES Y RELACIONES ═══ -->
+<div class="scene" id="s5">
+  <div class="prog-area"><span class="ch-tag">Capítulo 5 — Límites y Amistades</span><div class="bar-wrap"><div class="bar-fill" style="width:64%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🤝</div>
+    <div class="crow"><div class="av av-n">📖</div><div class="bub"><div class="bub-name">Narrador</div>
+      <p>Lucía se acercó a Valentina un día y le pidió que le hiciera la tarea de ciencias. Valentina sintió presión: si decía que no, Lucía se molestaría. Pero si decía que sí, estaría haciendo algo que no quería y que sabía que estaba mal.</p></div></div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina (pensando)</div>
+      <p>Si le digo que no, me va a odiar. Y ya hay bastante gente que no me invita a las cosas. Pero si digo que sí solo por miedo a que se moleste... ¿eso es una amistad real?</p></div></div>
+    <div class="ib ib-li"><div class="ib-title">🚧 Los límites sanos: qué son y por qué importan</div>
+      <p>Un <strong>límite</strong> es una declaración de lo que estás dispuesto/a a aceptar y lo que no. Tener límites no es ser egoísta: es tener claro tu propio valor. Las personas que no pueden decir que no terminan resentidas, agotadas y en relaciones desequilibradas. Los límites, paradójicamente, <strong>mejoran las relaciones</strong>: las hacen más honestas y duraderas.</p></div>
+    <div class="ib ib-pe"><div class="ib-title">😟 La diferencia entre agradar y conectar</div>
+      <p><strong>Agradar (people-pleasing)</strong>: hacer cosas que no quieres para evitar el rechazo. Nace del miedo. No es auténtico y genera resentimiento.<br>
+         <strong>Conectar genuinamente</strong>: relacionarte desde lo que realmente eres, incluyendo tus límites. Nace de la seguridad. Las relaciones que se construyen así son reales y sostenibles.<br>
+         La investigadora Brené Brown dice: "No puedes conectar genuinamente con alguien mientras intentas agradarle."</p></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 9 DE 15</div>
+    <div class="qq">¿Por qué Valentina siente presión de decirle "sí" a Lucía aunque no quiera hacerlo?</div>
+    <button class="abtn" id="q9a" onclick="ans('q9','correct',this,'q9fb','q9nx')"><span class="lbl">A</span> Por miedo al rechazo: teme que si pone un límite, Lucía se moleste y la excluya más</button>
+    <button class="abtn" id="q9b" onclick="ans('q9','wrong',this,'q9fb','q9nx')"><span class="lbl">B</span> Porque en realidad sí quiere ayudar pero no sabe cómo hacerlo bien</button>
+    <button class="abtn" id="q9c" onclick="ans('q9','wrong',this,'q9fb','q9nx')"><span class="lbl">C</span> Porque tiene la obligación de ayudar a sus compañeros con las tareas siempre</button>
+    <div class="fb" id="q9fb"></div>
+    <button class="abtn go-btn" id="q9nx" onclick="go('s5q10')"><span class="lbl">→</span> Siguiente pregunta</button>
+  </div>
+</div>
+
+<!-- ═══ S5Q10 ═══ -->
+<div class="scene" id="s5q10">
+  <div class="prog-area"><span class="ch-tag">Capítulo 5 — Límites y Amistades</span><div class="bar-wrap"><div class="bar-fill" style="width:69%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">💛</div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>Le dije a Lucía: "No puedo hacerte la tarea, sería trampa para las dos. Pero si quieres, podemos estudiar juntas y te explico lo que entendí." Lucía se sorprendió, pero después me dijo que la respetaba por eso.</p></div></div>
+    <div class="crow"><div class="av av-s">👦</div><div class="bub"><div class="bub-name">Simón</div>
+      <p>¿Ves, Vale? No necesitas ser perfecta ni hacer todo lo que otros quieren para ser querida. La gente que vale la pena te respeta más cuando eres auténtica. Nadie quiere un amigo de plástico.</p></div></div>
+    <div class="ib ib-mn"><div class="ib-title">💚 Relaciones que nutren vs relaciones que drenan</div>
+      <p>Las relaciones sanas se caracterizan por: <strong>reciprocidad</strong> (dar y recibir en equilibrio), <strong>seguridad</strong> (puedes ser tú mismo/a sin miedo al juicio), <strong>crecimiento mutuo</strong> (te impulsan a ser mejor). Las relaciones que drenan hacen lo contrario. Tener pocos amigos pero profundos es mucho más nutritivo que tener muchos contactos superficiales.</p></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 10 DE 15</div>
+    <div class="qq">¿Cuál es la diferencia entre "agradar" (people-pleasing) y "conectar genuinamente"?</div>
+    <button class="abtn" id="q10a" onclick="ans('q10','wrong',this,'q10fb','q10nx')"><span class="lbl">A</span> Agradar es mejor porque te garantiza más amigos y menos conflictos</button>
+    <button class="abtn" id="q10b" onclick="ans('q10','correct',this,'q10fb','q10nx')"><span class="lbl">B</span> Agradar nace del miedo y no es auténtico; conectar nace de la seguridad y es real</button>
+    <button class="abtn" id="q10c" onclick="ans('q10','wrong',this,'q10fb','q10nx')"><span class="lbl">C</span> Conectar genuinamente es imposible entre preadolescentes porque aún no se conocen bien</button>
+    <div class="fb" id="q10fb"></div>
+    <button class="abtn go-btn" id="q10nx" onclick="go('s6')"><span class="lbl">→</span> Continuar la historia</button>
+  </div>
+</div>
+
+<!-- ═══ S6 EL ERROR Y EL FRACASO ═══ -->
+<div class="scene" id="s6">
+  <div class="prog-area"><span class="ch-tag">Capítulo 6 — El Derecho a Equivocarse</span><div class="bar-wrap"><div class="bar-fill" style="width:75%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🌦️</div>
+    <div class="crow"><div class="av av-n">📖</div><div class="bub"><div class="bub-name">Narrador</div>
+      <p>Valentina se presentó al concurso de arte del colegio. Trabajó semanas en su pieza. El día del resultado, no ganó. Sintió una mezcla de vergüenza y decepción tan grande que no quiso volver a dibujar.</p></div></div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>No debí haberlo intentado. Sabía que no era suficientemente buena. Ahora todos vieron que fallé. Es mejor no intentar nada que fallar en público.</p></div></div>
+    <div class="crow"><div class="av av-t">👩</div><div class="bub"><div class="bub-name">Tía Rosa</div>
+      <p>Vale, estás confundiendo dos cosas: el resultado de un concurso y tu valor como persona y artista. El resultado fue uno; tú eres mucho más que ese resultado. ¿Sabes cuántas veces rechazaron a J.K. Rowling antes de publicar Harry Potter? <strong>12 veces.</strong></p></div></div>
+    <div class="ib ib-pe"><div class="ib-title">🔥 El fracaso como maestro, no como veredicto</div>
+      <p>Los psicólogos distinguen entre <strong>fracaso como información</strong> (¿qué puedo aprender?) y <strong>fracaso como identidad</strong> (soy un fracaso). El primero lleva al crecimiento; el segundo paraliza. Thomas Edison dijo: "No fallé 1000 veces; encontré 1000 formas que no funcionan." La pregunta no es si vas a fallar, sino qué vas a hacer con ese fracaso.</p></div>
+    <div class="ib ib-sk"><div class="ib-title">🛡️ La vulnerabilidad como fortaleza</div>
+      <p>La investigadora Brené Brown estudió durante 20 años qué hace a las personas vivir con plenitud. Su conclusión: las personas que viven más plenamente son las que se permiten ser <strong>vulnerables</strong>: intentar cosas sabiendo que pueden fallar, amar sabiendo que pueden ser heridas. La vulnerabilidad no es debilidad; es el origen del coraje.</p></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 11 DE 15</div>
+    <div class="qq">¿Qué error emocional comete Valentina después de no ganar el concurso?</div>
+    <button class="abtn" id="q11a" onclick="ans('q11','correct',this,'q11fb','q11nx')"><span class="lbl">A</span> Confunde el resultado del concurso con su valor como persona y artista</button>
+    <button class="abtn" id="q11b" onclick="ans('q11','wrong',this,'q11fb','q11nx')"><span class="lbl">B</span> Decidir intentarlo de nuevo sin reflexionar sobre qué mejorar</button>
+    <button class="abtn" id="q11c" onclick="ans('q11','wrong',this,'q11fb','q11nx')"><span class="lbl">C</span> Culpar a los jueces del concurso de ser injustos con ella</button>
+    <div class="fb" id="q11fb"></div>
+    <button class="abtn go-btn" id="q11nx" onclick="go('s6q12')"><span class="lbl">→</span> Siguiente pregunta</button>
+  </div>
+</div>
+
+<!-- ═══ S6Q12 ═══ -->
+<div class="scene" id="s6q12">
+  <div class="prog-area"><span class="ch-tag">Capítulo 6 — El Derecho a Equivocarse</span><div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🎯</div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>Tía Rosa me mostró que muchas de las personas que más admiro fallaron muchísimo antes de lograr algo. Pero más que eso... me preguntó algo que me hizo pensar: "¿Dibujaste porque querías ganar, o porque te hace feliz?" Y la verdad... dibujé porque me hace feliz.</p></div></div>
+    <div class="ib ib-li"><div class="ib-title">🎯 Motivación intrínseca vs extrínseca</div>
+      <p>La <strong>motivación extrínseca</strong> viene de afuera: premios, notas, aprobación, recompensas. Es útil pero frágil: si el premio desaparece, también la motivación.<br>
+         La <strong>motivación intrínseca</strong> viene de adentro: placer, curiosidad, propósito personal. Es más duradera y resistente al fracaso. Los estudios muestran que cuando premiamos actividades que ya disfrutamos, reducimos la motivación intrínseca. Hacer algo por el amor al proceso es el combustible más poderoso.</p></div>
+    <div class="qblock">"El éxito no es la clave de la felicidad. La felicidad es la clave del éxito." — Albert Schweitzer</div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 12 DE 15</div>
+    <div class="qq">¿Qué es la "mentalidad de crecimiento" según la historia?</div>
+    <button class="abtn" id="q12a" onclick="ans('q12','wrong',this,'q12fb','q12nx')"><span class="lbl">A</span> Creer que eres perfecta y que no necesitas mejorar en nada</button>
+    <button class="abtn" id="q12b" onclick="ans('q12','correct',this,'q12fb','q12nx')"><span class="lbl">B</span> Creer que puedes aprender y mejorar con esfuerzo, viendo los errores como datos, no como fracasos</button>
+    <button class="abtn" id="q12c" onclick="ans('q12','wrong',this,'q12fb','q12nx')"><span class="lbl">C</span> Esforzarse siempre al 100% en todo para no tener ninguna debilidad</button>
+    <div class="fb" id="q12fb"></div>
+    <button class="abtn go-btn" id="q12nx" onclick="go('s7')"><span class="lbl">→</span> ¡Capítulo final!</button>
+  </div>
+</div>
+
+<!-- ═══ S7 EL ESPEJO NUEVO ═══ -->
+<div class="scene" id="s7">
+  <div class="prog-area"><span class="ch-tag">Capítulo 7 — El Espejo Nuevo</span><div class="bar-wrap"><div class="bar-fill" style="width:87%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🌸</div>
+    <div class="crow"><div class="av av-n">📖</div><div class="bub"><div class="bub-name">Narrador</div>
+      <p>Tres meses después, Valentina se para frente al mismo espejo de siempre. Las orejas siguen igual. La nariz también. Pero algo ha cambiado profundamente en lo que ve.</p></div></div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>No me convertí en la más popular ni en la más inteligente. Sigo teniendo días malos y mi crítico interior sigue apareciendo de vez en cuando. Pero aprendí algo que cambia todo: <strong>no tengo que ganarme el derecho de existir.</strong> Ya soy suficiente, exactamente como soy hoy, mientras también sigo creciendo.</p></div></div>
+    <div class="crow"><div class="av av-s">👦</div><div class="bub"><div class="bub-name">Simón</div>
+      <p>Lo mejor de este año fue conocerte. No por ser perfecta, sino por ser real. La gente perfecta da miedo. La gente real conecta. Y tú, Vale, conectas con todo el mundo.</p></div></div>
+    <div class="ib ib-co"><div class="ib-title">🌸 Autoestima: no es un destino, es una práctica</div>
+      <p>La autoestima sana no es un estado permanente que se alcanza y ya. Es una <strong>práctica diaria</strong>: cómo te hablas en los momentos difíciles, qué haces cuando fallas, a quién eliges tener cerca, cómo cuidas tu cuerpo y tus emociones. Algunos días será más fácil y otros más difícil. Lo importante es la dirección, no la perfección.</p></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 13 DE 15</div>
+    <div class="qq">¿Qué aprendizaje central expresa Valentina al final de la historia?</div>
+    <button class="abtn" id="q13a" onclick="ans('q13','wrong',this,'q13fb','q13nx')"><span class="lbl">A</span> Que para tener autoestima primero hay que ser la más popular del colegio</button>
+    <button class="abtn" id="q13b" onclick="ans('q13','wrong',this,'q13fb','q13nx')"><span class="lbl">B</span> Que los problemas emocionales desaparecen completamente con tiempo y esfuerzo</button>
+    <button class="abtn" id="q13c" onclick="ans('q13','correct',this,'q13fb','q13nx')"><span class="lbl">C</span> Que no necesita ganarse el derecho de existir: ya es suficiente mientras sigue creciendo</button>
+    <div class="fb" id="q13fb"></div>
+    <button class="abtn go-btn" id="q13nx" onclick="go('s7q14')"><span class="lbl">→</span> Siguiente pregunta</button>
+  </div>
+</div>
+
+<!-- ═══ S7Q14 ═══ -->
+<div class="scene" id="s7q14">
+  <div class="prog-area"><span class="ch-tag">Capítulo 7 — El Espejo Nuevo</span><div class="bar-wrap"><div class="bar-fill" style="width:93%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">🌈</div>
+    <div class="crow"><div class="av av-m">👩‍🏫</div><div class="bub"><div class="bub-name">Profe Marta</div>
+      <p>Valentina y Simón, lo que han aprendido este año no está en ningún libro de texto. Aprendieron que la autoestima no viene de afuera: no te la da nadie, no te la quita nadie si no se lo permites. Ustedes son sus propios autores.</p></div></div>
+    <div class="ib ib-ye"><div class="ib-title">🌻 El autocuidado como acto de amor propio</div>
+      <p>El <strong>autocuidado</strong> no es lujo ni egoísmo: es la base desde la que podemos dar a otros. Incluye: dormir bien, mover el cuerpo, nutrir tu mente con cosas que te inspiran, poner límites cuando es necesario, pedir ayuda cuando la necesitas y hablarte con la misma amabilidad con que le hablarías a tu mejor amigo/a.</p></div>
+    <div class="ib ib-li"><div class="ib-title">💜 La identidad en la preadolescencia</div>
+      <p>Entre los 10 y los 14 años el cerebro vive una de sus mayores transformaciones. Es completamente normal preguntarse: ¿Quién soy? ¿Dónde encajo? ¿Qué me importa? Estas preguntas no tienen una respuesta fija y permanente: la identidad se construye toda la vida. Lo que sientes ahora no define quién serás.</p></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 14 DE 15</div>
+    <div class="qq">¿Por qué la Profe Marta dice que la autoestima "no te la da ni te la quita nadie"?</div>
+    <button class="abtn" id="q14a" onclick="ans('q14','wrong',this,'q14fb','q14nx')"><span class="lbl">A</span> Porque la autoestima es algo con lo que se nace y no se puede cambiar</button>
+    <button class="abtn" id="q14b" onclick="ans('q14','correct',this,'q14fb','q14nx')"><span class="lbl">B</span> Porque la autoestima real viene del interior y no depende de la aprobación externa</button>
+    <button class="abtn" id="q14c" onclick="ans('q14','wrong',this,'q14fb','q14nx')"><span class="lbl">C</span> Porque los preadolescentes aún no tienen la capacidad de que otros los afecten</button>
+    <div class="fb" id="q14fb"></div>
+    <button class="abtn go-btn" id="q14nx" onclick="go('s7q15')"><span class="lbl">→</span> ¡Última pregunta!</button>
+  </div>
+</div>
+
+<!-- ═══ S7Q15 ═══ -->
+<div class="scene" id="s7q15">
+  <div class="prog-area"><span class="ch-tag">Pregunta Final</span><div class="bar-wrap"><div class="bar-fill" style="width:97%"></div></div></div>
+  <div class="sbody">
+    <div class="illus">💖</div>
+    <div class="crow"><div class="av av-v">👧</div><div class="bub"><div class="bub-name">Valentina</div>
+      <p>Si pudiera decirle algo a la Valentina de hace un año, parada frente al espejo llena de dudas, le diría: no compares tu interior con el exterior de los demás. No confundas un mal momento con una mala vida. Y sobre todo: tú ya eres suficiente, exactamente ahora, con todo lo que eres y todo lo que aún no sabes.</p></div></div>
+  </div>
+  <div class="carea">
+    <div class="qbadge">💜 PREGUNTA 15 DE 15 — ¡LA FINAL!</div>
+    <div class="qq">¿Cuál es el mensaje principal de la historia de Valentina?</div>
+    <button class="abtn" id="q15a" onclick="ans('q15','wrong',this,'q15fb','q15nx')"><span class="lbl">A</span> Que para tener buena autoestima hay que dejar de sentir emociones negativas</button>
+    <button class="abtn" id="q15b" onclick="ans('q15','wrong',this,'q15fb','q15nx')"><span class="lbl">B</span> Que la autoestima depende de tener muchos amigos y buenos resultados en el colegio</button>
+    <button class="abtn" id="q15c" onclick="ans('q15','correct',this,'q15fb','q15nx')"><span class="lbl">C</span> Que ya eres suficiente tal como eres, y la autoestima sana se construye desde adentro, no desde afuera</button>
+    <div class="fb" id="q15fb"></div>
+    <button class="abtn go-btn" id="q15nx" onclick="go('sfinal')"><span class="lbl">🌸</span> Ver mi resultado</button>
+  </div>
+</div>
+
+<!-- ═══ FINAL ═══ -->
+<div class="scene" id="sfinal">
+  <div class="prog-area"><span class="ch-tag">Historia Completada 🌸</span><div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div></div>
+  <div class="sbody">
+    <div class="dots-strip">✦ ✦ ✦ ✦ ✦ ✦ ✦</div>
+    <div class="illus" style="animation:none;font-size:60px">🌸</div>
+    <div class="sum-header">
+      <div class="sum-big" id="fstars">⭐⭐⭐</div>
+      <div class="sum-msg" id="fmsg"></div>
+      <div class="sum-sub" id="fsub"></div>
+    </div>
+    <div class="sum-grid">
+      <div class="sstat"><div class="sv" id="sv-ok">0</div><div class="sl">Correctas ✓</div></div>
+      <div class="sstat"><div class="sv" id="sv-no">0</div><div class="sl">Para repasar ✗</div></div>
+      <div class="sstat"><div class="sv" id="sv-pct">0%</div><div class="sl">Puntaje</div></div>
+    </div>
+    <div class="stitle">Detalle pregunta por pregunta</div>
+    <table class="stable">
+      <thead><tr><th style="width:36px">#</th><th>Tema evaluado</th><th style="width:96px;text-align:center">Resultado</th></tr></thead>
+      <tbody id="stbody"></tbody>
+    </table>
+    <div id="repaso-block" style="display:none">
+      <div class="stitle">Temas para reflexionar más</div>
+      <div class="ib ib-pe" id="repaso-list"></div>
+    </div>
+    <div class="ib ib-co" style="margin-top:10px">
+      <div class="ib-title">🌸 Lo que aprendiste con Valentina y Simón</div>
+      <p>✦ La <strong>comparación social</strong> es injusta: compara tu interior con el exterior ajeno.<br>
+         ✦ <strong>Pedir ayuda</strong> es valentía, no debilidad.<br>
+         ✦ El <strong>crítico interior</strong> existe en casi todos; la clave es cambiar la relación con él.<br>
+         ✦ La <strong>autocompasión</strong>: hablarle a uno mismo como a un amigo.<br>
+         ✦ Las <strong>redes sociales</strong> muestran vitrinas, no ventanas a la vida real.<br>
+         ✦ Tus <strong>fortalezas</strong> y tus "debilidades" a veces son la misma cosa.<br>
+         ✦ Los <strong>límites sanos</strong> mejoran las relaciones, no las dañan.<br>
+         ✦ El <strong>fracaso</strong> es información, no un veredicto sobre ti.<br>
+         ✦ La <strong>mentalidad de crecimiento</strong>: puedes aprender y mejorar siempre.<br>
+         ✦ <strong>Ya eres suficiente</strong>, exactamente ahora.</p>
+    </div>
+  </div>
+
+  <!-- MAPA CONCEPTUAL -->
+  <div class="map-section">
+    <div class="map-title">🗺️ Mapa Conceptual — Autoestima Sana</div>
+    <div class="map-scroll">
+      <svg id="mapa" xmlns="http://www.w3.org/2000/svg" width="1040" height="1020" viewBox="0 0 1040 1020"></svg>
+    </div>
+  </div>
+
+  <div class="carea" style="padding-top:0">
+    <button class="abtn replay-btn" onclick="resetGame()"><span class="lbl">🔄</span> Leer la historia de nuevo</button>
+  </div>
+</div>
+
+</div><!-- /card -->
+<div class="tt" id="tt"></div>
+
+<script>
+/* ── QUIZ ENGINE ── */
+var score=0,total=0,answered={},log=[];
+var QINFO={
+  q1:'La trampa de la comparación social',
+  q2:'Pedir ayuda es valentía',
+  q3:'El síndrome del impostor',
+  q4:'Los tres componentes de la autocompasión',
+  q5:'Redes sociales: vitrinas no ventanas',
+  q6:'Qué es el FOMO',
+  q7:'Autoestima contingente vs real',
+  q8:'Las "debilidades" como fortalezas reencuadradas',
+  q9:'Los límites sanos y el miedo al rechazo',
+  q10:'Agradar vs conectar genuinamente',
+  q11:'Fracaso como información vs identidad',
+  q12:'La mentalidad de crecimiento',
+  q13:'El aprendizaje central de Valentina',
+  q14:'La autoestima viene del interior',
+  q15:'Mensaje principal de la historia'
+};
+var OKS=['🌸 ¡Muy bien! Lo entendiste perfectamente.','🌸 ¡Correcto! Valentina estaría orgullosa.','🌸 ¡Excelente! Eso es exactamente.','🌸 ¡Así es! Leíste con mucha atención.','🌸 ¡Perfecto! Eres un lector/a increíble.'];
+var NOPE=['💜 No exactamente. La respuesta correcta está marcada en verde.','💜 Casi, pero no. Revisa la información de arriba.','💜 No es esa. Mira la respuesta correcta.'];
+
+function go(id){
+  document.querySelectorAll('.scene').forEach(function(s){s.classList.remove('active');});
+  var t=document.getElementById(id);
+  if(t){t.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  if(id==='sfinal'){buildFinal();buildMap();}
+}
+function ans(qid,type,btn,fbId,nextId){
+  if(answered[qid])return;
+  answered[qid]=true;total++;
+  var fb=document.getElementById(fbId);
+  var area=btn.closest('.carea');
+  var allBtns=area.querySelectorAll('.abtn:not(.go-btn):not(.retry-btn):not(.replay-btn)');
+  allBtns.forEach(function(b){b.disabled=true;});
+  var ok=(type==='correct');
+  if(ok){score++;btn.classList.add('correct');fb.className='fb ok';fb.innerHTML=OKS[Math.floor(Math.random()*OKS.length)];}
+  else{
+    btn.classList.add('wrong');fb.className='fb bad';fb.innerHTML=NOPE[Math.floor(Math.random()*NOPE.length)];
+    allBtns.forEach(function(b){if((b.getAttribute('onclick')||'').indexOf("'correct'")!==-1)b.classList.add('correct');});
+  }
+  log.push({q:qid,tema:QINFO[qid]||qid,ok:ok});
+  document.getElementById(nextId).style.display='flex';
+  updateHdr();
+}
+function updateHdr(){
+  var f=total>0?Math.round((score/total)*5):0;
+  var s='';for(var i=0;i<5;i++)s+=(i<f?'⭐':'☆');
+  document.getElementById('hstars').textContent=s;
+  document.getElementById('hcount').textContent=score+'/'+total;
+}
+function buildFinal(){
+  var pct=total>0?Math.round((score/total)*100):0;
+  var f=Math.round(pct/20);
+  var s='';for(var i=0;i<5;i++)s+=(i<f?'⭐':'☆');
+  document.getElementById('fstars').textContent=s;
+  var msgs=['¡Sigue reflexionando, lo lograrás!','¡Buen intento! Hay más por descubrir.','¡Bien hecho! Vas por muy buen camino.','¡Excelente! Tienes una gran inteligencia emocional.','🌸 ¡PERFECTO! Eres un modelo de autoestima sana.'];
+  document.getElementById('fmsg').textContent=msgs[f]||msgs[3];
+  document.getElementById('fsub').textContent='Respondiste '+score+' de '+total+' correctamente ('+pct+'%)';
+  document.getElementById('sv-ok').textContent=score;
+  document.getElementById('sv-no').textContent=total-score;
+  document.getElementById('sv-pct').textContent=pct+'%';
+  var tbody=document.getElementById('stbody');tbody.innerHTML='';
+  log.forEach(function(item,i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td style="font-weight:800;color:var(--txm)">'+(i+1)+'</td>'+
+      '<td style="font-size:13px">'+item.tema+'</td>'+
+      '<td style="text-align:center">'+(item.ok?'<span class="tok">✓ Correcta</span>':'<span class="tno">✗ Repasar</span>')+'</td>';
+    tbody.appendChild(tr);
+  });
+  var malos=log.filter(function(x){return !x.ok;});
+  if(malos.length>0){
+    document.getElementById('repaso-block').style.display='block';
+    var html='<div class="ib-title" style="color:var(--pe6)">Para reflexionar más</div><p>';
+    malos.forEach(function(m,i){html+=(i+1)+'. '+m.tema+'<br>';});
+    html+='</p>';
+    document.getElementById('repaso-list').innerHTML=html;
+  }
+}
+function resetGame(){
+  score=0;total=0;answered={};log=[];mapBuilt=false;updateHdr();
+  document.querySelectorAll('.fb').forEach(function(f){f.className='fb';f.innerHTML='';});
+  document.querySelectorAll('.abtn').forEach(function(b){
+    b.classList.remove('correct','wrong');b.disabled=false;
+    if(b.classList.contains('go-btn'))b.style.display='none';
+  });
+  document.getElementById('repaso-block').style.display='none';
+  document.getElementById('mapa').innerHTML='';
+  go('s0');
+}
+
+/* ── MAPA CONCEPTUAL ── */
+var mapBuilt=false;
+function buildMap(){
+  if(mapBuilt)return;mapBuilt=true;
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.getElementById('mapa');
+
+  var THEMES=[
+    {label:'Comparación\nSocial',icon:'🔄',fill:'#FEF0F5',stroke:'#E05A8A',tc:'#8B2252',
+     tip:'Comparar nuestro peor aspecto con el mejor visible de otros. Natural pero dañina. La clave es usarla como inspiración, no como medida de valor.',
+     children:[
+       {label:'FOMO',icon:'📱',fill:'#FEF0F5',stroke:'#F08AAA',tc:'#8B2252',tip:'Fear Of Missing Out: ansiedad de perderse experiencias. Amplificado por redes sociales que muestran vitrinas, no ventanas.'},
+       {label:'Redes\nSociales',icon:'📲',fill:'#FEF0F5',stroke:'#F08AAA',tc:'#8B2252',tip:'Muestran momentos seleccionados y editados. No representan la vida completa de nadie. Limitar su uso reduce soledad y ansiedad.'},
+     ]},
+    {label:'Crítico\nInterior',icon:'🗣️',fill:'#F8F0FF',stroke:'#A066CC',tc:'#4A1E6B',
+     tip:'Voz interna que dice que no somos suficientes. Presente en casi todos. La clave es cambiar la relación con ella, no eliminarla.',
+     children:[
+       {label:'Síndrome\ndel Impostor',icon:'🎭',fill:'#F8F0FF',stroke:'#C49AE8',tc:'#4A1E6B',tip:'Sensación de no merecer los propios logros. Lo experimentan hasta el 70% de las personas. No es exclusivo de personas inseguras.'},
+       {label:'Sesgos\nCognitivos',icon:'🧩',fill:'#F8F0FF',stroke:'#C49AE8',tc:'#4A1E6B',tip:'Catastrofización, lectura de mente, generalización, filtro negativo. Patrones de pensamiento que distorsionan la realidad.'},
+     ]},
+    {label:'Autocompasión\ny Fortalezas',icon:'💚',fill:'#EEF9F4',stroke:'#4CAA80',tc:'#1A5040',
+     tip:'Tratarte como tratarías a un amigo. Reconocer tus fortalezas de carácter. Base del bienestar emocional duradero.',
+     children:[
+       {label:'Fortalezas\nde Carácter',icon:'✨',fill:'#EEF9F4',stroke:'#88CCB0',tc:'#1A5040',tip:'24 fortalezas universales (Seligman): creatividad, bondad, humor, perseverancia... todos las tenemos en distinta medida. Usarlas da energía.'},
+       {label:'Diario de\nLogros',icon:'📓',fill:'#EEF9F4',stroke:'#88CCB0',tc:'#1A5040',tip:'Escribir 3 cosas positivas al día entrena al cerebro a notar lo bueno. Reduce ansiedad y depresión en 4-6 semanas según la investigación.'},
+     ]},
+    {label:'Límites\nSanos',icon:'🚧',fill:'#FFF5E8',stroke:'#E8883A',tc:'#7A3810',
+     tip:'Declaraciones de lo que aceptas y lo que no. No es egoísmo: es autorespeto. Mejoran las relaciones haciéndolas más honestas.',
+     children:[
+       {label:'Agradar\nvs Conectar',icon:'🤝',fill:'#FFF5E8',stroke:'#F4B070',tc:'#7A3810',tip:'People-pleasing: hacer cosas por miedo al rechazo. Conexión genuina: relacionarse desde lo auténtico. Solo lo segundo construye vínculos reales.'},
+       {label:'Relaciones\nNutritivas',icon:'💛',fill:'#FFF5E8',stroke:'#F4B070',tc:'#7A3810',tip:'Reciprocidad, seguridad y crecimiento mutuo. Pocos amigos profundos son más valiosos que muchos contactos superficiales.'},
+     ]},
+    {label:'Fracaso y\nCrecimiento',icon:'🌱',fill:'#FFFCE8',stroke:'#CCA000',tc:'#5C4000',
+     tip:'El fracaso como información para aprender, no como veredicto sobre quién eres. La vulnerabilidad como origen del coraje.',
+     children:[
+       {label:'Mentalidad\nde Crecimiento',icon:'🔥',fill:'#FFFCE8',stroke:'#E8C840',tc:'#5C4000',tip:'Carol Dweck: creer que puedes aprender y mejorar con esfuerzo. Ver errores como datos. Opuesto: mentalidad fija ("soy así").'},
+       {label:'Motivación\nIntrínseca',icon:'🎯',fill:'#FFFCE8',stroke:'#E8C840',tc:'#5C4000',tip:'Hacer algo por el placer del proceso, no por premios externos. Más duradera y resistente al fracaso. El combustible más poderoso.'},
+     ]},
+    {label:'Identidad\ny Autocuidado',icon:'🌸',fill:'#EEF8FE',stroke:'#4A94CC',tc:'#1A3A5C',
+     tip:'La identidad se construye toda la vida, especialmente en la preadolescencia. El autocuidado es la base desde la que podemos dar a otros.',
+     children:[
+       {label:'Identidad\nPreadolescente',icon:'🪞',fill:'#EEF8FE',stroke:'#88C4E8',tc:'#1A3A5C',tip:'Entre los 10-14 años el cerebro vive su mayor transformación. Preguntar "¿quién soy?" es completamente normal. Lo que sientes ahora no define quién serás.'},
+       {label:'Autocuidado\nDiario',icon:'🌻',fill:'#EEF8FE',stroke:'#88C4E8',tc:'#1A3A5C',tip:'Dormir bien, mover el cuerpo, poner límites, pedir ayuda, hablarte con amabilidad. No es egoísmo: es la base del bienestar.'},
+     ]},
+  ];
+
+  function el(tag,attrs){
+    var e=document.createElementNS(NS,tag);
+    for(var k in attrs)e.setAttribute(k,attrs[k]);
+    return e;
+  }
+  var defs=el('defs',{});
+  var flt=el('filter',{id:'ms',x:'-20%',y:'-20%',width:'140%',height:'140%'});
+  flt.appendChild(el('feDropShadow',{dx:'0',dy:'2',stdDeviation:'4','flood-color':'rgba(192,56,110,.10)'}));
+  defs.appendChild(flt);
+
+  // soft background gradient rects for each column
+  var bgGrad=el('defs',{});
+  svg.appendChild(defs);
+
+  // gentle background
+  svg.appendChild(el('rect',{width:'1040',height:'1020',fill:'#FDF6F0',rx:'0'}));
+
+  var CX=520,CY=90,TW=168,TH=74,CW=148,CH=62;
+  var COLS=[160,520,880],ROWS=[258,582];
+  function tp(i){return{x:COLS[i%3],y:ROWS[Math.floor(i/3)]};}
+  function cp(pos,ci,tot){
+    var gap=155;var sx=pos.x-((tot-1)*gap)/2;
+    return{x:sx+ci*gap,y:pos.y+172};
+  }
+
+  var cl=el('g',{});svg.appendChild(cl);
+  function curve(x1,y1,x2,y2,stroke,dash){
+    var cx1=x1+(x2-x1)*.15,cy1=y1+(y2-y1)*.6;
+    var cx2=x2-(x2-x1)*.15,cy2=y1+(y2-y1)*.4;
+    var p=el('path',{d:'M'+x1+','+y1+' C'+cx1+','+cy1+' '+cx2+','+cy2+' '+x2+','+y2,
+      fill:'none',stroke:stroke,'stroke-width':'2','stroke-opacity':'.4','stroke-dasharray':dash||''});
+    cl.appendChild(p);
+  }
+
+  THEMES.forEach(function(th,i){
+    var pos=tp(i);
+    curve(CX,CY+37,pos.x,pos.y-TH/2-2,th.stroke,'');
+    th.children.forEach(function(ch,ci){
+      var c=cp(pos,ci,th.children.length);
+      curve(pos.x,pos.y+TH/2+2,c.x,c.y-CH/2-2,th.stroke,'4 3');
+    });
+  });
+
+  var tip=document.getElementById('tt');
+  function addNode(x,y,w,h,r,data,big){
+    var g=el('g',{style:'cursor:pointer'});
+    var box=el('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:r,ry:r,
+      fill:data.fill,stroke:data.stroke,'stroke-width':'2',filter:'url(#ms)'});
+    g.appendChild(box);
+    var iT=el('text',{x:x-w/2+18,y:y,'text-anchor':'middle','dominant-baseline':'middle',
+      'font-size':big?'22':'17'});
+    iT.textContent=data.icon;g.appendChild(iT);
+    var lines=(data.label||'').split('\n');
+    var lx=x+9,fs=big?'13':'11.5',lh=parseFloat(fs)*1.28,tot2=lines.length*lh;
+    lines.forEach(function(line,li){
+      var t=el('text',{x:lx,y:y-tot2/2+lh/2+li*lh,
+        'text-anchor':'middle','dominant-baseline':'middle',
+        'font-size':fs,'font-weight':'800','font-family':'Nunito,sans-serif',fill:data.tc});
+      t.textContent=line;g.appendChild(t);
+    });
+    g.addEventListener('mouseenter',function(){
+      tip.innerHTML='<b>'+(data.label||'').replace('\n',' ')+'</b><br>'+(data.tip||'');
+      tip.classList.add('on');
+    });
+    g.addEventListener('mousemove',function(e){
+      var tx=e.clientX+14,ty=e.clientY-8;
+      if(tx+250>window.innerWidth)tx=e.clientX-254;
+      tip.style.left=tx+'px';tip.style.top=ty+'px';
+    });
+    g.addEventListener('mouseleave',function(){tip.classList.remove('on');});
+    svg.appendChild(g);
+  }
+
+  // center
+  addNode(CX,CY,172,74,36,{
+    label:'Autoestima\nSana',icon:'🌸',
+    fill:'#FEF0F5',stroke:'#C0386E',tc:'#8B2252',
+    tip:'Sentir que mereces amor, respeto y oportunidades. No es perfección: es aceptarte con fortalezas y áreas por mejorar. Se construye desde adentro, como práctica diaria.'
+  },true);
+
+  THEMES.forEach(function(th,i){
+    var pos=tp(i);
+    addNode(pos.x,pos.y,TW,TH,15,th,false);
+    th.children.forEach(function(ch,ci){
+      var c=cp(pos,ci,th.children.length);
+      addNode(c.x,c.y,CW,CH,12,ch,false);
+    });
+  });
+
+  var SLABELS=[
+    {x:COLS[0],y:ROWS[0]-TH/2-24,text:'🔴 TRAMPAS MENTALES',c:'#C0386E'},
+    {x:COLS[1],y:ROWS[0]-TH/2-24,text:'🟣 VOZ INTERIOR',c:'#7B3FA8'},
+    {x:COLS[2],y:ROWS[0]-TH/2-24,text:'🟢 FORTALEZAS',c:'#2E8060'},
+    {x:COLS[0],y:ROWS[1]-TH/2-24,text:'🟠 RELACIONES',c:'#B8601A'},
+    {x:COLS[1],y:ROWS[1]-TH/2-24,text:'🟡 CRECIMIENTO',c:'#9E7000'},
+    {x:COLS[2],y:ROWS[1]-TH/2-24,text:'🔵 IDENTIDAD',c:'#2E6A9E'},
+  ];
+  SLABELS.forEach(function(lb){
+    var bg=el('rect',{x:lb.x-88,y:lb.y-11,width:176,height:22,rx:99,
+      fill:'rgba(255,255,255,.92)',stroke:'rgba(192,56,110,.15)','stroke-width':'1'});
+    svg.appendChild(bg);
+    var t=el('text',{x:lb.x,y:lb.y,'text-anchor':'middle','dominant-baseline':'middle',
+      'font-size':'10','font-weight':'800',
+      'font-family':'Quicksand,sans-serif',
+      fill:lb.c,'letter-spacing':'.06em'});
+    t.textContent=lb.text;svg.appendChild(t);
+  });
+}
+</script>
+</body>
+</html>
